@@ -81,3 +81,9 @@ Measured on production builds:
 - **Against `main`, built the same way:** every route's status is the same, the served CSP header is identical apart from its nonce, and `/health` is the same with the three form variables set.
 - **The brief's "drop `csp`" mutation does not apply:** nothing in this repo reads the config's CSP.
 - **Checks:** svelte-check 0/0; 457 unit tests; 5 smoke tests.
+
+## 2026-12-03 — The smoke config passes `--bypass-lock` to vite 8.4+ (reddoorla/reddoor-maintenance#2317)
+
+vite 8.4.0 refuses a second `vite dev` for the same project, whatever the port: "Found another Vite dev process for this project ... Pass --bypass-lock". This site's `playwright.config.ts` carries the smoke-suite recipe's R1.1 block, which replaces the shared base's `webServer` whenever `REDDOOR_SMOKE_PORT` is set. That is the central smoke audit's path, and since reddoorla/reddoor-maintenance#613 also any run on a base new enough to set the port itself. So maintenance's fix (reddoorla/reddoor-maintenance#2315, reddoorla/reddoor-maintenance#2316) never reached it. The config now carries the template's inline `viteHasCommandLock()` and appends ` --bypass-lock` only when the site's own `node_modules/vite` is 8.4 or later. vite 8.3 rejects the flag (`CACError: Unknown option --bypassLock`).
+
+This site is on vite 8.3.8, so today the command is unchanged and nothing behaves differently. The fix is in place for the Renovate bump to 8.4. The change was proved end to end on reddoorla/1836dig#76: with an unflagged dev server up, `reddoor-maint audit --only smoke` failed on the lock before and passed after. Three mutations went red there: removing `${lockBypass}`, forcing the check false on 8.4, and forcing it true on 8.3.8. `reuseExistingServer` is left as it was.
