@@ -14,8 +14,8 @@ LayoutSwitcher), mounted at `/` by
 Commands: `pnpm vite:dev`, `pnpm lint`, `pnpm check`, `pnpm test:unit`
 (vitest), `pnpm test:smoke` (Playwright), `pnpm build`. `pnpm verify` runs
 lint, check, build and test in that order; CI is the shared reusable workflow
-in `reddoorla/.github`, which also runs the a11y audit that `verify` here does
-not.
+in `reddoorla/.github`, which also runs `reddoor-maint audit --only a11y
+--fail-on-violations`, a step `verify` here does not have.
 
 One thing that is deliberate and looks like neglect:
 
