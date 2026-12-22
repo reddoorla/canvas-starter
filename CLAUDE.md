@@ -12,21 +12,21 @@ LayoutSwitcher), mounted at `/` by
 `src/routes/[[preview=preview]]/+page.svelte`.
 
 Commands: `pnpm vite:dev`, `pnpm lint`, `pnpm check`, `pnpm test:unit`
-(vitest), `pnpm test:smoke` (Playwright), `pnpm build`. There is **no
-`pnpm verify`** here — unlike the site repos, this one has no combined gate;
-CI is the shared reusable workflow in `reddoorla/.github`.
+(vitest), `pnpm test:smoke` (Playwright), `pnpm build`. `pnpm verify` runs
+lint, check, build and test in that order; CI is the shared reusable workflow
+in `reddoorla/.github`, which also runs the a11y audit that `verify` here does
+not.
 
-Two things that are deliberate and look like neglect:
+One thing that is deliberate and looks like neglect:
 
 - **`slicemachine.config.json` keeps the `your-prismic-repo-name` sentinel.**
   Prismic is an inert stub so this can be promoted to a template later; the
   production build needs no Prismic repo, and pointing it at a real one is a
   decision, not a cleanup.
-- **This repo has no `.prettierrc`**, so the `--plugin prettier-plugin-svelte`
-  flag in the `lint` and `format` scripts is load-bearing. Drop it and
-  `prettier --check .` silently skips every `.svelte` file. (The site repos
-  moved this into a config file and removed the flag — do not copy that here
-  without adding the config.)
+
+Prettier reads `prettier-plugin-svelte` from `.prettierrc.json`. Do not put a
+`--plugin` flag back on the `lint` script or delete the config: with neither,
+`prettier --check .` silently skips every `.svelte` file.
 
 ## The work journal
 
