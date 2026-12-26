@@ -109,3 +109,9 @@ Belief corrected: the test's header said that under reduced motion "Svelte skips
 ## 2026-12-22 — CLAUDE.md said two things the repo no longer does (#67; Reddoor-wide review, slice F01)
 
 Found while reading every template repo for reddoor-workspace's `audits/2026-12-22-reddoor-wide-review/` (finding F01-12). `CLAUDE.md` said "There is **no `pnpm verify`** here" and "This repo has no `.prettierrc`, so the `--plugin prettier-plugin-svelte` flag in the `lint` and `format` scripts is load-bearing". Both were true when written and are false now: `package.json` has `"verify": "pnpm lint && pnpm check && pnpm build && pnpm test"`, `.prettierrc.json` is byte-identical to reddoor-starter's, and `lint` is `prettier --check . && eslint .` with no flag. An agent that believed the file would either skip the combined gate or re-add a flag the config replaced. The text now states what the files do, and keeps the one warning that still matters: without the config or the flag, Prettier skips every `.svelte` file. Docs only; no code changed.
+
+## 2026-12-26 — A test for the build-origin define (#69)
+
+Part of the fleet issue cleanup (reddoorla/reddoor-workspace `briefs/2026-12-26-issue-cleanup/pkg-starters.md`). It closed #45: `__REDDOOR_SITE_ORIGIN__` in `vite.config.ts` is what makes `robots.txt` name the real site, and losing it turned nothing red. The test loads the real config with and without Netlify's `URL`. Deleting the define, or hard-coding another origin, turns it red.
+
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-26, starter issues), because one session did three repos.
